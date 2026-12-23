@@ -13,6 +13,7 @@ import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.passive.PassiveEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.nbt.NbtCompound;
@@ -152,7 +153,10 @@ public boolean isBreedingItem(ItemStack stack) {
     return isFlowerGift(stack);
 }
 @Override
-public PassiveEntity createChild(ServerWorld world, PassiveEntity entity) {
+public PassiveEntity createChild(
+        ServerWorld world,
+        PassiveEntity mate
+) {
     return new WaguriEntity(
         (EntityType<? extends TameableEntity>) this.getType(),
         world
