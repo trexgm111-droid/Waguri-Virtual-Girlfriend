@@ -11,6 +11,7 @@ import net.minecraft.entity.ai.goal.WanderAroundFarGoal;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.passive.TameableEntity;
+import net.minecraft.entity.passive.PassiveEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -150,5 +151,13 @@ public class WaguriEntity extends TameableEntity {
 public boolean isBreedingItem(ItemStack stack) {
     return isFlowerGift(stack);
 }
+@Override
+public PassiveEntity createChild(ServerWorld world, PassiveEntity entity) {
+    return new WaguriEntity(
+        (EntityType<? extends TameableEntity>) this.getType(),
+        world
+    );
 }
+
+
 
